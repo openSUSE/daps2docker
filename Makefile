@@ -7,7 +7,7 @@
 #
 
 # project version number
-VERSION       := 0.27
+VERSION       := 0.29.0
 
 ifndef PREFIX_BIN
   PREFIX := /usr/bin
@@ -24,8 +24,8 @@ BUILD_DIR     := build
 CBUILD_DIR    := $(CDIR)/$(BUILD_DIR)
 EXECS         := daps2docker.sh d2d_runner.sh daps2docker-common
 CONFIG        := config
-FILES         := $(EXECS) $(CONFIG) README.md LICENSE
-SOURCES       := $(addprefix $(BUILD_DIR)/,$(FILES))
+FILES         := $(EXECS) $(CONFIG) pyproject.toml README.md LICENSE
+SOURCES       := $(addprefix $(BUILD_DIR)/,$(FILES)) $(BUILD_DIR)/src
 
 
 .PHONY: all dist clean
@@ -33,6 +33,10 @@ all: dist
 
 build/%: % $(BUILD_DIR)
 	cp $< $@
+
+$(BUILD_DIR)/src: src $(BUILD_DIR)
+	mkdir -p $@/daps2docker
+	cp src/daps2docker/*.py $@/daps2docker/
 
 $(INSTALL_DIR) $(BUILD_DIR):
 	@mkdir -p $@

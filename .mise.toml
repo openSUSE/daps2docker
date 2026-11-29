@@ -1,0 +1,25 @@
+[tools]
+python = "3.14"
+
+[env]
+_.python.venv = { path = ".venv", create = true }
+
+[tasks.test]
+description = "Run test suite"
+run = "pytest"
+
+[tasks.lint]
+description = "Lint code"
+run = "ruff check ."
+
+[tasks.format]
+description = "Format code"
+run = "ruff format ."
+
+[tasks.check]
+description = "Run formatting, linting, and tests"
+depends = ["lint", "test"]
+
+[tasks.install-dev]
+description = "Install package in editable mode with dev dependencies"
+run = "python -m ensurepip --upgrade && python -m pip install -e '.[dev]'"
